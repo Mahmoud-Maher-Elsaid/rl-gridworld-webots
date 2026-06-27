@@ -1,0 +1,91 @@
+# Reinforcement Learning Final Project 
+
+This folder contains the final Reinforcement Learning project files after cleanup and report update.
+
+## Contents
+
+- `Final_Project_RL.ipynb`
+  Part 1 notebook: Q-Learning, SARSA, First-Visit Monte Carlo, comparison table, plots, final paths, and explanation.
+
+- `Reinforcement_Learning_Final_Project_Report.pdf`
+  Final report with notebook screenshots, Webots screenshots, final comparison, and an added **Execution Time to Goal** comparison table.
+
+- `Reinforcement Learning_ Final Project.pdf`
+  Original project requirements PDF.
+
+- `webots_project/worlds/Final_Project_RL.wbt`
+  Webots world for the bonus simulation.
+
+- `webots_project/controllers/Final_Project_RL/Final_Project_RL.py`
+  Webots Python controller containing Q-Learning, SARSA, and First-Visit Monte Carlo.
+  The controller now prints training time, reached-goal status, steps, total reward, and execution time to goal.
+
+- `Final_Project_RL.bat`
+  Helper file for running/opening the project on Windows.
+
+## How to run Part 1
+
+Open `Final_Project_RL.ipynb` in Jupyter Notebook, JupyterLab, VS Code, or Google Colab, then run all cells.
+
+Expected notebook outputs include:
+
+- Training curves
+- Training time comparison
+- Final path steps comparison
+- Final greedy paths for Q-Learning, SARSA, and Monte Carlo
+- Final comparison table including execution time to goal
+
+## How to run Webots Bonus Part
+
+Open this file in Webots:
+
+```text
+webots_project/worlds/Final_Project_RL.wbt
+```
+
+Then press the Webots Run button.
+
+Expected console output includes:
+
+```text
+Training three algorithms inside Webots controller
+Algorithms: Q-Learning, SARSA, First-Visit Monte Carlo
+Q-Learning training completed.
+SARSA training completed.
+Monte Carlo training completed.
+Final Webots Comparison
+```
+
+The final comparison now includes:
+
+- Reached Goal
+- Steps
+- Total Reward
+- Execution Time to Goal
+- Training Time
+
+## Algorithms Included
+
+1. Q-Learning
+2. SARSA
+3. First-Visit Monte Carlo Control
+
+## Important Notes
+
+- The selected game is a 5 x 5 GridWorld.
+- Start state: `(0, 0)`
+- Goal state: `(4, 4)`
+- Obstacles: `(1, 1)`, `(2, 2)`, `(3, 1)`
+- All three algorithms reach the goal successfully in the provided final run.
+- The Webots robot is moved directly by a Supervisor controller, so robot physics is not required.
+
+## Submission Warning
+
+The original project requirements say that the work must be submitted by a team of 2 or 3 members.
+Before final submission, make sure the report contains the correct names and IDs of all team members.
+
+
+Consistency Fix:
+- Webots controller now resets the same random seed before training each algorithm.
+- Webots hyperparameters now match the notebook: Q-Learning/SARSA 3000 episodes, Monte Carlo 5000 episodes, alpha=0.15, gamma=0.95, epsilon decay=0.997, min epsilon=0.02.
+- This makes the Webots final greedy paths consistent with the notebook outputs.

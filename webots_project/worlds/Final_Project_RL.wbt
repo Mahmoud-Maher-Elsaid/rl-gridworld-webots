@@ -1,0 +1,138 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+
+WorldInfo {
+  title "RL Grid World - Q-Learning, SARSA, and Monte Carlo"
+}
+Viewpoint {
+  orientation -0.6939135157279477 0.7181045892184112 0.053007845018789065 2.566845665042279
+  position -0.6334618153396021 26.603157906816158 12.791566265250067
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Solid {
+  translation 0 -0.03 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.86 0.86 0.86
+        roughness 0.7
+      }
+      geometry Box {
+        size 4.4 0.06 4.4
+      }
+    }
+  ]
+  name "floor"
+  boundingObject Box {
+    size 4.4 0.06 4.4
+  }
+}
+Solid {
+  translation -1.6 0.02 1.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.4 1
+        roughness 0.6
+      }
+      geometry Box {
+        size 0.65 0.04 0.65
+      }
+    }
+  ]
+  name "start_cell"
+}
+Solid {
+  translation 1.6 0.03 -1.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0.85 0.15
+        roughness 0.5
+      }
+      geometry Box {
+        size 0.65 0.06 0.65
+      }
+    }
+  ]
+  name "goal_cell"
+}
+Solid {
+  translation -0.8 0.08 0.8
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.05 0.05
+        roughness 0.5
+      }
+      geometry Box {
+        size 0.65 0.16 0.65
+      }
+    }
+  ]
+  name "obstacle_1"
+  boundingObject Box {
+    size 0.65 0.16 0.65
+  }
+}
+Solid {
+  translation 0 0.08 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.05 0.05
+        roughness 0.5
+      }
+      geometry Box {
+        size 0.65 0.16 0.65
+      }
+    }
+  ]
+  name "obstacle_2"
+  boundingObject Box {
+    size 0.65 0.16 0.65
+  }
+}
+Solid {
+  translation -0.8 0.08 -0.8
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.05 0.05
+        roughness 0.5
+      }
+      geometry Box {
+        size 0.65 0.16 0.65
+      }
+    }
+  ]
+  name "obstacle_3"
+  boundingObject Box {
+    size 0.65 0.16 0.65
+  }
+}
+Robot {
+  translation -1.6 0.12 1.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.05 0.2 1
+        roughness 0.45
+      }
+      geometry Box {
+        size 0.35 0.35 0.35
+      }
+    }
+  ]
+  name "rl_agent"
+  boundingObject Box {
+    size 0.35 0.35 0.35
+  }
+  controller "Final_Project_RL"
+  supervisor TRUE
+}
